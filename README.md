@@ -174,6 +174,6 @@ v2 is a different object: five real deterministic engines behind an auto-router,
 
 English business text is the home ground — customer messages, client email, meeting notes, social briefs, goals. Within that ground, the system is at its best exactly where a busy inbox hurts: deciding what something is, how urgent it is, what it asks of you, and what to say back first.
 
-<div align="center"><sub>○ WITSMITH — the art of looking twice.</sub></div>
+
 
 <div align="center"><sub>© Ahmed Zarai — see <a href="LICENSE.txt">LICENSE.txt</a></sub></div>
