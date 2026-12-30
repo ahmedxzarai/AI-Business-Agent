@@ -102,23 +102,11 @@ python scripts/run_benchmark.py
 
 ## Architecture
 
-```
-                ┌────────────────────────────────────────────┐
-  any text ───► │  Command inbox (same-origin dashboard)     │
-                └──────────────────┬─────────────────────────┘
-                                   ▼
-                     Auto-router (signal scoring)
-                                   ▼
-        ┌────────┬────────┬────────┬────────┬────────┐
-        │ Email  │Support │Caption │Meeting │Planner │
-        └────────┴────────┴────────┴────────┴────────┘
-                                   ▼
-        Structured result: summary · evidence · draft
-        confidence · priority · pipeline · follow-up
-                                   ▼
-        Bounded SQLite history ──► Priority queue
-                               └─► Workload analytics
-```
+Every item takes the same road: one inbox, one router, one of five engines, one structured result — then the queue decides what you touch first.
+
+<div align="center"><img src="assets/figures/architecture.svg" width="640" alt="Architecture: command inbox feeds an auto-router, which sends each item to one of five engines — email, support, caption, meeting, planner — producing a structured result that lands in the priority queue and workload analytics"></div>
+
+<div align="center"><sub><b>What to see:</b> nothing bypasses the router, and nothing leaves without evidence, confidence and a priority.</sub></div>
 
 ```
 ai-business-agent/
@@ -187,3 +175,5 @@ v2 is a different object: five real deterministic engines behind an auto-router,
 English business text is the home ground — customer messages, client email, meeting notes, social briefs, goals. Within that ground, the system is at its best exactly where a busy inbox hurts: deciding what something is, how urgent it is, what it asks of you, and what to say back first.
 
 <div align="center"><sub>○ WITSMITH — the art of looking twice.</sub></div>
+
+<div align="center"><sub>© Ahmed Zarai — see <a href="LICENSE.txt">LICENSE.txt</a></sub></div>

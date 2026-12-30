@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="940" viewBox="0 0 1280 940">
+  <rect width="1280" height="940" fill="#f3eee4"/>
+  <rect x="28" y="28" width="1224" height="884" fill="none" stroke="#15120f" stroke-width="2"/>
+  <circle cx="640" cy="78" r="10" fill="none" stroke="#e4572e" stroke-width="4"/>
+  <text x="640" y="132" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#15120f">One inbox. Five engines. One queue.</text>
+  <text x="640" y="168" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19" letter-spacing="4" fill="#6b5d4f">HOW A BUSINESS TEXT BECOMES A DECISION</text>
+
+  <!-- intake -->
+  <rect x="370" y="198" width="540" height="84" rx="14" fill="#15120f"/>
+  <text x="640" y="234" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" letter-spacing="2" fill="#f3eee4">COMMAND INBOX</text>
+  <text x="640" y="264" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#d8cbb4">any business text · same-origin dashboard</text>
+  <path d="M640 282 V314" stroke="#e4572e" stroke-width="4"/>
+  <path d="M628 306 L640 322 L652 306 Z" fill="#e4572e"/>
+
+  <!-- router -->
+  <rect x="370" y="326" width="540" height="84" rx="14" fill="#fffaf0" stroke="#e4572e" stroke-width="3"/>
+  <text x="640" y="362" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="bold" letter-spacing="2" fill="#15120f">AUTO-ROUTER</text>
+  <text x="640" y="392" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#6b5d4f">signal scoring · route confidence shown</text>
+  <path d="M640 410 V438" stroke="#e4572e" stroke-width="4"/>
+  <path d="M628 430 L640 446 L652 430 Z" fill="#e4572e"/>
+
+  <!-- engines -->
+  <g font-family="Helvetica, Arial, sans-serif">
+    <rect x="68" y="452" width="216" height="156" rx="14" fill="#fffaf0" stroke="#15120f" stroke-width="2"/>
+    <rect x="68" y="452" width="216" height="10" rx="5" fill="#147d74"/>
+    <text x="176" y="506" text-anchor="middle" font-size="27" font-weight="bold" fill="#15120f">Email</text>
+    <text x="176" y="542" text-anchor="middle" font-size="20" fill="#6b5d4f">summary · actions</text>
+    <text x="176" y="572" text-anchor="middle" font-size="20" fill="#6b5d4f">deadlines · draft</text>
+
+    <rect x="300" y="452" width="216" height="156" rx="14" fill="#fffaf0" stroke="#15120f" stroke-width="2"/>
+    <rect x="300" y="452" width="216" height="10" rx="5" fill="#e4572e"/>
+    <text x="408" y="506" text-anchor="middle" font-size="27" font-weight="bold" fill="#15120f">Support</text>
+    <text x="408" y="542" text-anchor="middle" font-size="20" fill="#6b5d4f">category · urgency</text>
+    <text x="408" y="572" text-anchor="middle" font-size="20" fill="#6b5d4f">SLA · escalation</text>
+
+    <rect x="532" y="452" width="216" height="156" rx="14" fill="#fffaf0" stroke="#15120f" stroke-width="2"/>
+    <rect x="532" y="452" width="216" height="10" rx="5" fill="#147d74"/>
+    <text x="640" y="506" text-anchor="middle" font-size="27" font-weight="bold" fill="#15120f">Caption</text>
+    <text x="640" y="542" text-anchor="middle" font-size="20" fill="#6b5d4f">five variants</text>
+    <text x="640" y="572" text-anchor="middle" font-size="20" fill="#6b5d4f">hooks · hashtags</text>
+
+    <rect x="764" y="452" width="216" height="156" rx="14" fill="#fffaf0" stroke="#15120f" stroke-width="2"/>
+    <rect x="764" y="452" width="216" height="10" rx="5" fill="#e4572e"/>
+    <text x="872" y="506" text-anchor="middle" font-size="27" font-weight="bold" fill="#15120f">Meeting</text>
+    <text x="872" y="542" text-anchor="middle" font-size="20" fill="#6b5d4f">decisions · owners</text>
+    <text x="872" y="572" text-anchor="middle" font-size="20" fill="#6b5d4f">risks · follow-up</text>
+
+    <rect x="996" y="452" width="216" height="156" rx="14" fill="#fffaf0" stroke="#15120f" stroke-width="2"/>
+    <rect x="996" y="452" width="216" height="10" rx="5" fill="#147d74"/>
+    <text x="1104" y="506" text-anchor="middle" font-size="27" font-weight="bold" fill="#15120f">Planner</text>
+    <text x="1104" y="542" text-anchor="middle" font-size="20" fill="#6b5d4f">playbook checklist</text>
+    <text x="1104" y="572" text-anchor="middle" font-size="20" fill="#6b5d4f">first step today</text>
+  </g>
+  <path d="M640 608 V636" stroke="#e4572e" stroke-width="4"/>
+  <path d="M628 628 L640 644 L652 628 Z" fill="#e4572e"/>
+
+  <!-- result -->
+  <rect x="220" y="650" width="840" height="92" rx="14" fill="#eadfca"/>
+  <text x="640" y="690" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="bold" letter-spacing="2" fill="#15120f">STRUCTURED RESULT</text>
+  <text x="640" y="722" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#4a3f33">summary · evidence · draft · confidence · priority · follow-up</text>
+  <path d="M342 742 V770 M938 742 V770" stroke="#e4572e" stroke-width="4"/>
+  <path d="M330 762 L342 778 L354 762 Z M926 762 L938 778 L950 762 Z" fill="#e4572e"/>
+
+  <!-- outputs -->
+  <rect x="68" y="784" width="548" height="92" rx="14" fill="#15120f"/>
+  <text x="342" y="822" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="bold" letter-spacing="2" fill="#f3eee4">PRIORITY QUEUE</text>
+  <text x="342" y="852" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#d8cbb4">what you touch first, and why</text>
+  <rect x="664" y="784" width="548" height="92" rx="14" fill="#fffaf0" stroke="#15120f" stroke-width="2"/>
+  <text x="938" y="822" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="bold" letter-spacing="2" fill="#15120f">WORKLOAD ANALYTICS</text>
+  <text x="938" y="852" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#6b5d4f">bounded SQLite history · urgency mix</text>
+</svg>
