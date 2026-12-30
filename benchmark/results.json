@@ -1,0 +1,499 @@
+{
+ "summary": {
+  "examples": 67,
+  "accuracy_by_task": {
+   "router": 1.0,
+   "support_category": 0.932,
+   "urgency": 1.0
+  },
+  "support_accuracy_by_category": {
+   "account": 0.889,
+   "billing": 0.889,
+   "feedback": 1.0,
+   "shipping": 1.0,
+   "technical": 0.889
+  },
+  "confusions": {
+   "account->technical": 1,
+   "billing->shipping": 1,
+   "technical->billing": 1
+  },
+  "median_latency_ms": 0.021,
+  "note": "Synthetic template-labelled data; measures engine mechanics, not real-world inbox accuracy. Hard mixed-category cases included."
+ },
+ "rows": [
+  {
+   "task": "support_category",
+   "text": "I was charged twice for my subscription, please refund the extra payment.",
+   "label": "billing",
+   "predicted": "billing",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "The invoice total is wrong and my card was overcharged.",
+   "label": "billing",
+   "predicted": "billing",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Why did the price increase? My billing receipt shows a higher charge.",
+   "label": "billing",
+   "predicted": "billing",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "I paid for the annual plan but the payment failed and I was still charged.",
+   "label": "billing",
+   "predicted": "billing",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Please send a copy of my invoice and explain this charge.",
+   "label": "billing",
+   "predicted": "billing",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "My subscription renewed without warning and I want a refund.",
+   "label": "billing",
+   "predicted": "billing",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "The payment went through but my receipt never arrived.",
+   "label": "billing",
+   "predicted": "billing",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Double charge on my card this month, billing needs to fix this.",
+   "label": "billing",
+   "predicted": "billing",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "The app crashes with an error every time I login.",
+   "label": "technical",
+   "predicted": "technical",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Your website is not working, the page keeps loading forever.",
+   "label": "technical",
+   "predicted": "technical",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "I get a 404 error after the update failed to install.",
+   "label": "technical",
+   "predicted": "technical",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "The sync is broken and my data disappeared from the app.",
+   "label": "technical",
+   "predicted": "technical",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Password reset link leads to an error page.",
+   "label": "technical",
+   "predicted": "technical",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "The app is broken since yesterday, nothing loads.",
+   "label": "technical",
+   "predicted": "technical",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Login fails with a bug message on the website.",
+   "label": "technical",
+   "predicted": "technical",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Every update failed and now the app will not open.",
+   "label": "technical",
+   "predicted": "technical",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "I am locked out of my account and verification never arrives.",
+   "label": "account",
+   "predicted": "account",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Please delete my account and all my profile data.",
+   "label": "account",
+   "predicted": "account",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "I cannot access my account after changing my email address.",
+   "label": "account",
+   "predicted": "account",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "How do I register a second account for my team?",
+   "label": "account",
+   "predicted": "account",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "My profile shows the wrong email address and I cannot change it.",
+   "label": "account",
+   "predicted": "account",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Account access was removed and I need it restored.",
+   "label": "account",
+   "predicted": "account",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Sign up keeps rejecting my email address.",
+   "label": "account",
+   "predicted": "account",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "I need to transfer my account to a new owner.",
+   "label": "account",
+   "predicted": "account",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "My order still has not arrived, where is the delivery?",
+   "label": "shipping",
+   "predicted": "shipping",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "The package tracking says delivered but nothing arrived.",
+   "label": "shipping",
+   "predicted": "shipping",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Shipping is late and the courier cannot find my address.",
+   "label": "shipping",
+   "predicted": "shipping",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "The shipment was damaged when the package arrived.",
+   "label": "shipping",
+   "predicted": "shipping",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Order #4821 delivery date passed a week ago.",
+   "label": "shipping",
+   "predicted": "shipping",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Can you update the delivery address for my order?",
+   "label": "shipping",
+   "predicted": "shipping",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Tracking has not moved in five days, where is my package?",
+   "label": "shipping",
+   "predicted": "shipping",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "The courier left the shipment at the wrong house.",
+   "label": "shipping",
+   "predicted": "shipping",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "I love the new dashboard, great work, one suggestion though.",
+   "label": "feedback",
+   "predicted": "feedback",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Feature request: it would improve my workflow a lot.",
+   "label": "feedback",
+   "predicted": "feedback",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Feedback: the export idea is brilliant, wish it supported PDF.",
+   "label": "feedback",
+   "predicted": "feedback",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Great product, my only suggestion is a dark mode.",
+   "label": "feedback",
+   "predicted": "feedback",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "I love how fast support replies, keep it up.",
+   "label": "feedback",
+   "predicted": "feedback",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "An idea to improve onboarding for new users.",
+   "label": "feedback",
+   "predicted": "feedback",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Wonderful experience overall, a small feature request inside.",
+   "label": "feedback",
+   "predicted": "feedback",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "Your team is great, here is feedback on the pricing page.",
+   "label": "feedback",
+   "predicted": "feedback",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "I was charged for an order that never arrived and the delivery tracking is empty.",
+   "label": "billing",
+   "hard": true,
+   "predicted": "shipping",
+   "correct": false
+  },
+  {
+   "task": "support_category",
+   "text": "The invoice page shows an error and my payment receipt will not load.",
+   "label": "technical",
+   "hard": true,
+   "predicted": "billing",
+   "correct": false
+  },
+  {
+   "task": "support_category",
+   "text": "The app says my package was delivered but the account page shows no order.",
+   "label": "shipping",
+   "hard": true,
+   "predicted": "shipping",
+   "correct": true
+  },
+  {
+   "task": "support_category",
+   "text": "I cannot login to check my invoice and the password page is broken.",
+   "label": "account",
+   "hard": true,
+   "predicted": "technical",
+   "correct": false
+  },
+  {
+   "task": "urgency",
+   "text": "This is urgent, the system is down and I cannot work, fix it immediately!",
+   "label": "high_or_critical",
+   "predicted": "high_or_critical",
+   "correct": true
+  },
+  {
+   "task": "urgency",
+   "text": "ASAP please, charged twice and this is the third time, unacceptable!!",
+   "label": "high_or_critical",
+   "predicted": "high_or_critical",
+   "correct": true
+  },
+  {
+   "task": "urgency",
+   "text": "Emergency: fraud on my card, contact me right now.",
+   "label": "high_or_critical",
+   "predicted": "high_or_critical",
+   "correct": true
+  },
+  {
+   "task": "urgency",
+   "text": "Still waiting after a week, this is urgent and I will call my lawyer.",
+   "label": "high_or_critical",
+   "predicted": "high_or_critical",
+   "correct": true
+  },
+  {
+   "task": "urgency",
+   "text": "Whenever you have a moment, could you explain the invoice?",
+   "label": "low_or_normal",
+   "predicted": "low_or_normal",
+   "correct": true
+  },
+  {
+   "task": "urgency",
+   "text": "No rush at all, just a question about my account profile.",
+   "label": "low_or_normal",
+   "predicted": "low_or_normal",
+   "correct": true
+  },
+  {
+   "task": "urgency",
+   "text": "Hello, I would like to know more about delivery options.",
+   "label": "low_or_normal",
+   "predicted": "low_or_normal",
+   "correct": true
+  },
+  {
+   "task": "urgency",
+   "text": "Thanks for the great app, one small suggestion for later.",
+   "label": "low_or_normal",
+   "predicted": "low_or_normal",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "Dear team, please find attached the report. Kind regards, Ahmed",
+   "label": "email",
+   "predicted": "email",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "Hello team, please confirm the budget by Friday. Best regards",
+   "label": "email",
+   "predicted": "email",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "Subject: Proposal. Dear Sara, please review and reply. Sincerely",
+   "label": "email",
+   "predicted": "email",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "I was charged twice, refund me, the app shows an error at login.",
+   "label": "support",
+   "predicted": "support",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "My order delivery is missing and tracking is broken, help me.",
+   "label": "support",
+   "predicted": "support",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "Password login problem with my subscription invoice.",
+   "label": "support",
+   "predicted": "support",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "Write a caption for this reel about a sunset photo, hashtags please.",
+   "label": "instagram",
+   "predicted": "instagram",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "Instagram caption for behind the scenes of my workshop, followers will love it.",
+   "label": "instagram",
+   "predicted": "instagram",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "Caption idea for a post about the old city at dawn.",
+   "label": "instagram",
+   "predicted": "instagram",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "Meeting notes: we decided to hire, attendees agreed on next steps and action items.",
+   "label": "meeting",
+   "predicted": "meeting",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "Agenda for tomorrow: discussed budget, minutes attached, we agreed on owners.",
+   "label": "meeting",
+   "predicted": "meeting",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "In the meeting we decided the launch date and discussed risks.",
+   "label": "meeting",
+   "predicted": "meeting",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "Plan the launch of my product, give me a roadmap and steps to organize it.",
+   "label": "planner",
+   "predicted": "planner",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "Goal: prepare for a marketing campaign, strategy and project plan please.",
+   "label": "planner",
+   "predicted": "planner",
+   "correct": true
+  },
+  {
+   "task": "router",
+   "text": "How do I organize a workshop event? Plan the steps.",
+   "label": "planner",
+   "predicted": "planner",
+   "correct": true
+  }
+ ]
+}

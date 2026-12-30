@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Business Agent — Command Center</title>
+<style>
+:root{--ink:#15120f;--paper:#f3eee4;--card:#fbf8f1;--orange:#e4572e;--teal:#147d74;--muted:#6f675c;--line:#ddd3c2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{padding:34px 20px 10px;text-align:center}
+.eyebrow{letter-spacing:.35em;font-size:11px;color:var(--orange);font-family:Helvetica,Arial,sans-serif;font-weight:700}
+h1{font-size:clamp(30px,5vw,52px);margin:8px 0 4px;font-weight:600}
+.sub{color:var(--muted);font-style:italic;max-width:640px;margin:0 auto}
+.rule{width:56px;height:3px;background:var(--orange);margin:18px auto}
+main{max-width:1180px;margin:0 auto;padding:10px 18px 40px;display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 14px rgba(21,18,15,.05)}
+.card h2{font-size:19px;margin:0 0 12px}.card h3{font-size:15px;margin:18px 0 6px;color:var(--orange);font-family:Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;padding:12px;font:15px/1.5 Georgia,serif;background:#fff;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+select,button{font-family:Helvetica,Arial,sans-serif;font-size:13px;border-radius:999px;padding:9px 14px;border:1px solid var(--line);background:#fff;cursor:pointer}
+button.primary{background:var(--orange);color:#fff;border-color:var(--orange);font-weight:700;padding:11px 26px}
+button.chip:hover,button.primary:hover{filter:brightness(1.06)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;padding:6px 11px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-family:Helvetica,Arial,sans-serif;font-size:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff}
+.pill.hot{border-color:var(--orange);color:var(--orange);font-weight:700}
+ul{margin:6px 0;padding-left:20px;line-height:1.55}li{white-space:pre-wrap;margin:3px 0}
+.draft{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:14px;white-space:pre-wrap;line-height:1.55}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:Helvetica,Arial,sans-serif;font-size:12px}
+.stage{background:var(--ink);color:var(--paper);border-radius:999px;padding:5px 11px}
+.arrow{color:var(--orange);font-weight:700}
+.bar-row{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-family:Helvetica,Arial,sans-serif;font-size:12px;margin:5px 0}
+.bar{height:10px;background:#eadfca;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--orange)}
+.qitem{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.pri{font-family:Helvetica,Arial,sans-serif;font-weight:700;color:var(--orange)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.kpi b{font-size:26px;display:block}.kpi span{font-family:Helvetica,Arial,sans-serif;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 0 30px}
+.hidden{display:none}.err{color:#b3261e;font-family:Helvetica,Arial,sans-serif;font-size:13px}
+</style></head><body>
+<header><div class="eyebrow">AI BUSINESS AGENT · V2</div>
+<h1>One inbox. Every workflow.</h1>
+<p class="sub">Paste any business text — an email, a complaint, meeting notes, a caption brief, a goal. It is routed, triaged, summarised, drafted and queued by priority.</p>
+<div class="rule"></div></header>
+<main>
+<section>
+ <div class="card"><h2>Command inbox</h2>
+  <div class="chips" id="samples"></div>
+  <textarea id="text" placeholder="Paste an email, a customer message, meeting notes, a caption idea, a goal…"></textarea>
+  <div class="row">
+   <select id="type"><option value="auto">Auto-route</option><option value="email">Email</option><option value="support">Support triage</option><option value="instagram">Caption studio</option><option value="meeting">Meeting notes</option><option value="planner">Task planner</option></select>
+   <select id="tone"><option>professional</option><option>friendly</option><option>concise</option><option>editorial</option></select>
+   <select id="length"><option>short</option><option selected>medium</option><option>long</option></select>
+   <button class="primary" id="run">Run workflow</button>
+  </div><p class="err" id="err"></p></div>
+ <div class="card hidden" id="result" style="margin-top:18px"></div>
+</section>
+<aside>
+ <div class="card"><h2>Workload</h2><div class="kpis" id="kpis"></div><div id="analytics"></div></div>
+ <div class="card" style="margin-top:18px"><h2>Priority queue</h2><div id="queue"><p class="sub">Nothing queued yet. Run a workflow.</p></div></div>
+ <div class="card" style="margin-top:18px"><h2>Templates library</h2><div class="chips" id="templates"></div></div>
+</aside>
+</main>
+<footer>○ WITSMITH — the art of looking twice.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const SAMPLES={
+ "Angry customer":"This is unacceptable!! I was charged twice for my subscription and the app still shows an error when I login. This is the third time I write. Refund me immediately or I will contact my lawyer.",
+ "Client email":"Dear team, please find attached the proposal. We need your approval by Friday and please confirm the budget for phase two. Can you also schedule a call tomorrow? Kind regards, Sara",
+ "Meeting notes":"Meeting with Sara and Omar. We decided to launch in March. Sara will prepare the landing page by Friday. Omar to fix the payment bug. Risk: the supplier delivery may be delayed. What about the pricing page?",
+ "Caption brief":"caption for a sunset photo over the sea in Tunis, fishing boats, quiet golden light, travel mood",
+ "Goal":"Plan the launch of my photography print shop website"};
+Object.keys(SAMPLES).forEach(k=>{const b=document.createElement('button');b.className='chip';b.textContent=k;
+ b.onclick=()=>{$('text').value=SAMPLES[k]};$('samples').appendChild(b)});
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function refresh(){
+ const a=await(await fetch('/api/analytics')).json();
+ $('kpis').innerHTML=[['Items',a.total_items],['High priority',a.high_priority_open],['Avg confidence',a.avg_confidence]]
+  .map(([l,v])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+ const bars=(obj,title)=>{const e=Object.entries(obj||{});if(!e.length)return'';
+  const m=Math.max(...e.map(x=>x[1]));
+  return `<h3>${title}</h3>`+e.map(([k,v])=>`<div class="bar-row"><span>${esc(k)}</span><div class="bar"><i style="width:${v/m*100}%"></i></div><span>${v}</span></div>`).join('')};
+ $('analytics').innerHTML=bars(a.by_type,'By workflow')+bars(a.by_urgency,'By urgency')+bars(a.by_category,'Support categories');
+ const q=await(await fetch('/api/queue')).json();
+ $('queue').innerHTML=q.items.length?q.items.map(i=>`<div class="qitem"><span>${esc(i.headline)}<br><small>${esc(i.type)}</small></span><span class="pri">${i.priority}</span></div>`).join('')
+  :'<p class="sub">Nothing queued yet. Run a workflow.</p>';
+}
+async function loadTemplates(){
+ const t=await(await fetch('/api/templates')).json();
+ t.templates.forEach(x=>{const b=document.createElement('button');b.className='chip';b.textContent=x.name;
+  b.onclick=()=>{$('text').value=x.text;$('type').value=x.type};$('templates').appendChild(b)});
+}
+$('run').onclick=async()=>{
+ $('err').textContent='';$('run').textContent='Working…';
+ try{
+  const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({text:$('text').value,task_type:$('type').value,tone:$('tone').value,length:$('length').value})});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.detail||'Request failed');
+  const x=d.result, box=$('result');box.classList.remove('hidden');
+  box.innerHTML=`<h2>${esc(x.headline)}</h2>
+   <div class="meta"><span class="pill">${esc(x.type)}</span><span class="pill ${x.priority>=80?'hot':''}">Priority ${x.priority}/100</span>
+   <span class="pill">Confidence ${x.confidence}</span>${x.meta.urgency?`<span class="pill">${esc(x.meta.urgency)}</span>`:''}
+   ${x.meta.sla?`<span class="pill">${esc(x.meta.sla)}</span>`:''}</div>
+   <h3>Pipeline</h3><div class="pipe">${x.pipeline.map((p,i)=>`${i?'<span class="arrow">→</span>':''}<span class="stage" title="${esc(p.detail)}">${esc(p.stage)}</span>`).join('')}</div>
+   <p style="line-height:1.6">${esc(x.summary)}</p>
+   ${x.sections.map(s=>`<h3>${esc(s.title)}</h3><ul>${s.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`).join('')}
+   <h3>Draft — ready to copy</h3><div class="draft" id="draft">${esc(x.draft)}</div>
+   <div class="row"><button class="chip" onclick="navigator.clipboard.writeText(document.getElementById('draft').innerText)">Copy draft</button></div>
+   <p class="sub">Follow-up queued: ${esc(x.follow_up.title)}</p>`;
+  box.scrollIntoView({behavior:'smooth'});
+  refresh();
+ }catch(e){$('err').textContent=e.message}
+ $('run').textContent='Run workflow';
+};
+refresh();loadTemplates();
+</script></body></html>
